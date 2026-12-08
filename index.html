@@ -10,18 +10,31 @@
 </head>
 <body>
   <!-- ============================================== -->
-  <!-- POPUP OZNAM (akcia)                              -->
-  <!-- Zapnutie / vypnutie: dole v skripte POPUP_ENABLED -->
-  <!-- Text akcie meníš tu:                             -->
+  <!-- POPUP OZNAM – Vianočné otváracie hodiny 2026     -->
+  <!-- Zapnutie / vypnutie a dátum konca: dole v skripte -->
   <!-- ============================================== -->
   <div id="promo-popup" class="promo-popup promo-hidden" aria-hidden="true">
-    <div class="promo-box" role="dialog" aria-modal="true" aria-label="Oznam">
+    <div class="promo-box xmas-box" role="dialog" aria-modal="true" aria-label="Zmena otváracích hodín počas vianočných sviatkov">
       <button class="promo-close" type="button" aria-label="Zatvoriť">×</button>
-      <div class="promo-icon">🎉</div>
-      <h3>AKCIA</h3>
-      <p class="promo-date">04.12.2026</p>
-      <p class="promo-main">ZĽAVA 15 % NA ČISTENIE</p>
-      <button class="promo-ok" type="button">Rozumiem</button>
+      <div class="xmas-garland" aria-hidden="true">🎄 ✦ 🔴 ✦ 🟡 ✦ 🔴 ✦ 🎄</div>
+      <p class="xmas-label">✦ OZNAM ✦</p>
+      <h3 class="xmas-title">Zmena otváracích hodín</h3>
+      <p class="xmas-sub">počas vianočných sviatkov</p>
+      <table class="xmas-table">
+        <tbody>
+          <tr><td class="x-date">23. 12. 2026</td><td class="x-day">streda</td><td class="x-time">9:00 – 13:00</td></tr>
+          <tr><td class="x-date">24. 12. 2026</td><td class="x-day">štvrtok</td><td class="x-closed">ZATVORENÉ</td></tr>
+          <tr><td class="x-date">25. 12. 2026</td><td class="x-day">piatok</td><td class="x-closed">ZATVORENÉ</td></tr>
+          <tr><td class="x-date">28. 12. 2026</td><td class="x-day">pondelok</td><td class="x-time">9:00 – 13:00</td></tr>
+          <tr><td class="x-date">29. 12. 2026</td><td class="x-day">utorok</td><td class="x-time">9:00 – 13:00</td></tr>
+          <tr><td class="x-date">30. 12. 2026</td><td class="x-day">streda</td><td class="x-time">9:00 – 13:00</td></tr>
+          <tr><td class="x-date">31. 12. 2026</td><td class="x-day">štvrtok</td><td class="x-closed">ZATVORENÉ</td></tr>
+          <tr><td class="x-date">1. 1. 2027</td><td class="x-day">piatok</td><td class="x-closed">ZATVORENÉ</td></tr>
+          <tr><td class="x-date">6. 1. 2027</td><td class="x-day">streda</td><td class="x-closed">ZATVORENÉ</td></tr>
+        </tbody>
+      </table>
+      <p class="xmas-wish">Prajeme vám <strong>príjemné Vianoce</strong><br>a šťastný nový rok 2027!</p>
+      <button class="promo-ok xmas-ok" type="button">Rozumiem</button>
     </div>
   </div>
 
@@ -30,7 +43,7 @@
     <div class="scrolling-text">
       📢 <strong>Vítame vás na webstránke čistiarne Blue Lanza</strong>
       &nbsp;&nbsp;|&nbsp;&nbsp;
-      🎉 <strong>04.12.2026 – ZĽAVA 15 % NA ČISTENIE</strong>
+      🎄 <strong>Zmena otváracích hodín počas Vianoc – 23. 12. až 6. 1.</strong>
     </div>
   </div>
 
@@ -153,9 +166,11 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const POPUP_ENABLED = true; // true = zapnutý, false = vypnutý
+      const POPUP_UNTIL = "2027-01-07"; // od tohto dňa sa popup sám prestane zobrazovať
 
       const popup = document.getElementById("promo-popup");
       if (!popup || !POPUP_ENABLED) return;
+      if (new Date() >= new Date(POPUP_UNTIL + "T00:00:00")) return;
       const box = popup.querySelector(".promo-box");
 
       popup.classList.remove("promo-hidden");
