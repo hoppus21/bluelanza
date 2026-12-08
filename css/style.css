@@ -635,3 +635,69 @@ footer a { color: white; }
   .call-button { display: block; }
   .site-credit { padding-bottom: 80px; }
 }
+
+/* ---------- POPUP: VIANOČNÉ OTVÁRACIE HODINY ---------- */
+.xmas-box {
+  background: #faf6ec;
+  border: 4px solid #c9a227;
+  border-top: 4px solid #c9a227;
+  outline: 10px solid #8b1a1a;
+  width: min(480px, 88vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 26px 24px 22px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.xmas-garland { font-size: 0.95rem; letter-spacing: 2px; color: #c9a227; }
+
+.xmas-label {
+  margin: 10px 0 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: #b8902a;
+}
+
+.xmas-box h3.xmas-title {
+  margin: 0;
+  color: #1f5a32;
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.xmas-sub {
+  margin: 4px 0 14px;
+  color: #8b1a1a;
+  font-style: italic;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d8c48a;
+}
+
+.xmas-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+
+.xmas-table td {
+  padding: 7px 4px;
+  border-bottom: 1px dotted #d8c48a;
+  text-align: left;
+  font-size: 0.98rem;
+}
+
+.xmas-table .x-date { color: #1f5a32; font-weight: bold; white-space: nowrap; }
+.xmas-table .x-day { color: #777; font-style: italic; font-size: 0.85rem; font-family: 'Montserrat', sans-serif; }
+.xmas-table .x-time, .xmas-table .x-closed { text-align: right; white-space: nowrap; }
+.xmas-table .x-closed { color: #b3202a; font-weight: bold; }
+
+.xmas-wish { color: #1f5a32; font-style: italic; margin: 0 0 16px; line-height: 1.5; }
+.xmas-wish strong { color: #b3202a; }
+
+.promo-ok.xmas-ok { background: #8b1a1a; }
+.promo-ok.xmas-ok:hover { background: #6e1414; }
+
+@media (max-width: 480px) {
+  .xmas-box { padding: 22px 14px 18px; outline-width: 6px; }
+  .xmas-box h3.xmas-title { font-size: 1.3rem; }
+  .xmas-table td { font-size: 0.88rem; padding: 6px 2px; }
+  .xmas-table .x-day { font-size: 0.75rem; }
+}
